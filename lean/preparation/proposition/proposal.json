@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\omega$ be an imaginary quadratic algebraic integer. Use the ordered basis $(1,\\omega)$ of $\\mathcal O_\\omega=\\mathbb Z[\\omega]$, with\n\n$$\n\\omega^2-T\\omega+N=0,\\qquad T,N\\in\\mathbb Z,\\qquad \\Delta=T^2-4N<0.\n$$",
+      "id": "ordered-quadratic-basis",
+      "lean_fragment": "abbrev Calderon65Target.order (p : ℕ) [Fact p.Prime] (T N : ℤ) :=\n  AdjoinRoot (X ^ 2 - C (T : ℤ_[p]) * X + C (N : ℤ_[p]))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p$ be any rational prime with $p>5$, $p\\nmid\\Delta$, and $\\left(\\frac{\\Delta}{p}\\right)=-1$, where the last expression uses the Legendre symbol.",
+      "id": "inert-rational-prime",
+      "lean_fragment": "def Calderon65Target.admissible (p : ℕ) [Fact p.Prime] (T N : ℤ) : Prop :=\n  5 < p ∧ T ^ 2 - 4 * N < 0 ∧\n    ¬ (p : ℤ) ∣ T ^ 2 - 4 * N ∧ legendreSym p (T ^ 2 - 4 * N) = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the local field $\\mathbb Q_p(\\omega)$ use the ring of integers $\\mathcal O_{\\omega,p}=\\mathbb Z_p[\\omega]$.",
+      "id": "local-field-and-order",
+      "lean_fragment": "abbrev Calderon65Target.localAlgebra (p : ℕ) [Fact p.Prime] (T N : ℤ) :=\n  QuadraticAlgebra ℚ_[p] (-(N : ℚ_[p])) (T : ℚ_[p])\n\nnoncomputable def Calderon65Target.rootToCoordinates {S : Type} [CommRing S] (T N : S) :\n    AdjoinRoot (X ^ 2 - C T * X + C N) →ₐ[S] QuadraticAlgebra S (-N) T :=\n  AdjoinRoot.liftAlgHom (X ^ 2 - C T * X + C N)\n    (Algebra.ofId S (QuadraticAlgebra S (-N) T)) QuadraticAlgebra.omega (by\n      simp [pow_two, QuadraticAlgebra.omega_mul_omega_eq_algebraMap])\n\nnoncomputable def Calderon65Target.coeCoordinates (p : ℕ) [Fact p.Prime] (T N : ℤ) :\n    QuadraticAlgebra ℤ_[p] (-(N : ℤ_[p])) (T : ℤ_[p]) →+* Calderon65Target.localAlgebra p T N where\n  toFun z := ⟨(z.re : ℚ_[p]), (z.im : ℚ_[p])⟩\n  map_zero' := by ext <;> simp\n  map_one' := by ext <;> simp\n  map_add' z w := by ext <;> simp\n  map_mul' z w := by ext <;> simp [QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul]\n\n/-- The inclusion of the integral order into the local algebra. -/\nnoncomputable def Calderon65Target.intoLocalAlgebra (p : ℕ) [Fact p.Prime] (T N : ℤ) :\n    Calderon65Target.order p T N →+* Calderon65Target.localAlgebra p T N :=\n  (Calderon65Target.coeCoordinates p T N).comp\n    (Calderon65Target.rootToCoordinates (T : ℤ_[p]) (N : ℤ_[p])).toRingHom",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $A\\ge C\\ge1$ and $B\\ge D\\ge1$",
+      "id": "positive-coarse-rectangle",
+      "lean_fragment": "  ∀ (p : ℕ) [Fact p.Prime] (T N : ℤ), Calderon65Target.admissible p T N →\n    ∀ A B C D α β γ δ : ℕ,\n      1 ≤ C → C ≤ A → 1 ≤ D → D ≤ B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\displaystyle\\prod_{n=0}^{C-1}\\prod_{m=0}^{D-1}\n\\bigl(A+B\\omega-(n+m\\omega)\\bigr)}",
+      "id": "rectangular-numerator",
+      "lean_fragment": "  let numerator := ∏ z : Fin C × Fin D,\n    ((A : K) + (B : K) * QuadraticAlgebra.omega -\n      ((z.1.val : K) + (z.2.val : K) * QuadraticAlgebra.omega))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "{\\displaystyle\\prod_{n=1}^{C}\\prod_{m=1}^{D}(n+m\\omega)}.",
+      "id": "positive-denominator-and-quotient",
+      "lean_fragment": "  let denominator := ∏ z : Fin C × Fin D,\n    (((z.1.val + 1 : ℕ) : K) + ((z.2.val + 1 : ℕ) : K) * QuadraticAlgebra.omega)\n  numerator * ((QuadraticAlgebra.norm denominator)⁻¹ • star denominator)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1\\le\\gamma\\le\\alpha\\le p-1,\\qquad 1\\le\\delta\\le\\beta\\le p-1.",
+      "id": "positive-digit-bounds",
+      "lean_fragment": "      1 ≤ γ → γ ≤ α → α ≤ p - 1 →\n      1 ≤ δ → δ ≤ β → β ≤ p - 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\mathcal R_\\omega(pA+\\alpha,pB+\\beta;pC+\\gamma,pD+\\delta)\\\\\n&\\quad\\equiv\n\\mathcal R_\\omega(A,B;C,D)\\mathcal R_\\omega(\\alpha,\\beta;\\gamma,\\delta)",
+      "id": "enlarged-coarse-and-digit-ratios",
+      "lean_fragment": "        let ratio := Calderon65Target.rectangularRatio p T N\n        let enlarged := ratio (p * A + α) (p * B + β) (p * C + γ) (p * D + δ)\n        let coarse := ratio A B C D\n        let digit := ratio α β γ δ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{\\alpha}{\\gamma}^{D}\\binom{\\beta}{\\delta}^{C}",
+      "id": "two-binomial-powers",
+      "lean_fragment": "        let stripFactor : K := ((Nat.choose α γ : ℕ) : K) ^ D *\n          ((Nat.choose β δ : ℕ) : K) ^ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The difference belongs to the principal ideal $p\\mathcal O_{\\omega,p}$, and $\\binom{u}{v}$ is the ordinary integer binomial coefficient.",
+      "id": "integrality-and-principal-ideal",
+      "lean_fragment": "        ∃ enlargedLift coarseLift digitLift witness : O,\n          enlarged = intoK enlargedLift ∧\n          coarse = intoK coarseLift ∧\n          digit = intoK digitLift ∧\n          enlarged - coarse * digit * stripFactor = intoK ((p : O) * witness)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-99f795ca2d0ac625a5ada50c5e2ccb77e2241bff",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the congruence throughout the original range. It expresses integrality of the three ratios and the principal ideal condition explicitly. The reviewed local written proof completes the valuation count and the five-rectangle calculation, including the two ordinary binomial factors.",
+      "credit": "Kevin Calderon posed Conjecture 6.5 in arXiv:2608.00347v1, Section 6.1, page 20, gave the Frobenius strip identities there, and proved the Gaussian case in Theorem 1.3 and Section 4. The full-scope written derivation is retained with the local handoff. The Lean definitions follow the frozen Conjecture 6.4 target, which adapts TrureTuring files under Apache-2.0.",
+      "motivation": "Calderon asks whether the one-digit factorization of a rectangular factorial ratio over the Gaussian integers also holds for imaginary quadratic orders at the primes in Section 6.1.",
+      "statement": "Conjecture 6.5. Let $p$ satisfy (6.3), and suppose\n\n$$\n1\\le\\gamma\\le\\alpha\\le p-1,\\qquad 1\\le\\delta\\le\\beta\\le p-1.\n$$\n\nThen\n\n$$\n\\begin{aligned}\n&\\mathcal R_\\omega(pA+\\alpha,pB+\\beta;pC+\\gamma,pD+\\delta)\\\\\n&\\quad\\equiv\n\\mathcal R_\\omega(A,B;C,D)\\mathcal R_\\omega(\\alpha,\\beta;\\gamma,\\delta)\n\\binom{\\alpha}{\\gamma}^{D}\\binom{\\beta}{\\delta}^{C}\n\\pmod{p\\mathcal O_{\\omega,p}}.\n\\end{aligned}\n$$\n\nThe difference belongs to the principal ideal $p\\mathcal O_{\\omega,p}$, and $\\binom{u}{v}$ is the ordinary integer binomial coefficient.",
+      "title": "Calderon’s Conjecture 6.5 on the one-digit rectangular Bailey congruence for imaginary quadratic orders"
+    },
+    "zh": {
+      "contribution": "冻结目标保留原题全部范围，明确写出三个比值的整性和主理想条件。经评审的本地书面解答补全赋值计数和五矩形计算，得到两个普通二项式因子。",
+      "credit": "Kevin Calderon 在 arXiv:2608.00347v1 第 6.1 节第 20 页提出猜想 6.5，并给出 Frobenius 条带恒等式。他的定理 1.3 和第 4 节证明了高斯情形。全范围书面推导留存在本地交接材料中。Lean 定义沿用猜想 6.4 的冻结目标，后者改编自采用 Apache-2.0 的 TrureTuring 文件。",
+      "motivation": "Calderon 问，在第 6.1 节限定的素数处，高斯整数上矩形阶乘比值的一位分解是否推广到虚二次序。",
+      "statement": "对任意整数数位 $1\\le\\gamma\\le\\alpha\\le p-1$、$1\\le\\delta\\le\\beta\\le p-1$，证明下列同余成立，其中两边之差属于主理想 $p\\mathcal O_{\\omega,p}$，$\\binom{u}{v}$ 是普通整数二项式系数。\n\n$$\n\\begin{aligned}\n&\\mathcal R_\\omega(pA+\\alpha,pB+\\beta;pC+\\gamma,pD+\\delta)\\\\\n&\\quad\\equiv\n\\mathcal R_\\omega(A,B;C,D)\\mathcal R_\\omega(\\alpha,\\beta;\\gamma,\\delta)\n\\binom{\\alpha}{\\gamma}^{D}\\binom{\\beta}{\\delta}^{C}\n\\pmod{p\\mathcal O_{\\omega,p}}.\n\\end{aligned}\n$$",
+      "title": "Calderon 的猜想 6.5：虚二次序的一位矩形 Bailey 同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-114335-FEDE-ImaginaryQuadraticOrderRectangularBaileyCongruence",
+  "review_scope": {
+    "boundary_cases": "保留 A=C、B=D、α=γ、β=δ 的所有组合与上下界数位。书面解答以空积处理零宽或零高的辅助矩形，允许粗比值在模 p 后为零。",
+    "correspondence": {
+      "conclusion": "放大比值减去粗比值、数位比值、binom(α,γ)^D 和 binom(β,δ)^C 的乘积，所得差属于 pℤₚ[ω]。",
+      "correspondence": "冻结 README 的英文标题、陈述、假设和引文逐字对应登记与发布请求。登记英中公式及数学范围相符。冻结 Target.lean 与复核候选、正式发布件和登记 leanStatement 的 UTF-8 字节一致。整性是三个存在见证所表达的结论，差的倍数见证表达理想成员关系。",
+      "definitions": "以指定根给出 ℤ[ω] 的有序基 1、ω。局部整序是 ℤₚ[ω]，嵌入不分歧二次域。比值的分子从零起索引，分母从一起索引。",
+      "hypotheses": "对所有负判别式整系数 T、N、满足 (6.3) 的有理素数、正整数粗矩形及正数位量化。A≥C≥1、B≥D≥1，数位为 1≤γ≤α≤p−1、1≤δ≤β≤p−1。",
+      "reviewer": "site-review-i3NO6UvtOSH5J-Hkk4WgmZkgW-huO3dUY5zd8IrF_Ys",
+      "scope": "涵盖所有允许的有序基、全局非极大序、素数、矩形和数位。Calderon 给出一般条带恒等式及抵消思路，并已证明高斯特例。留存书面解答补全整个范围。",
+      "source_statement": "Kevin Calderon, Ljunggren–Jacobsthal and Bailey-Type Congruences for Rectangular Gaussian Binomial Coefficients, arXiv:2608.00347v1（2026-07-31），DOI 10.48550/arXiv.2608.00347。第 6.1 节猜想 6.5 在印刷及 PDF 第 20 页，定义及素数条件见第 18 页式 (6.1)–(6.3)。"
+    },
+    "dependencies": "数学上使用二次式在模 p 的不可约性、无分歧局部整数环、格点赋值计数和 Frobenius 乘积恒等式。Lean 文件导入 Mathlib，经冻结 6.4 复用带指定根的定义。Conjecture 6.3 和 6.4 均未用作前提。",
+    "domains": "T、N 取整数，p 取带素数实例的自然数，矩形参数和数位用受正性约束的自然数。模 p 的约化在局部整序中进行，分式先在局部二次域中计算。",
+    "nonvacuity": "取 p=7、T=0、N=4，则 −16 模 7 等于 5，为非平方。令四个粗参数和四个数位全为 1，可在非极大序 ℤ[2i] 内实例化并得到恒等式。",
+    "preparer": "site-publication-99f795ca2d0ac625a5ada50c5e2ccb77e2241bff",
+    "reviewer": "site-review-i3NO6UvtOSH5J-Hkk4WgmZkgW-huO3dUY5zd8IrF_Ys",
+    "source_sha256": "570e3fb9df95e8cd4b9dab234617c5cfa61c7a9e926639d25242172dfe348571",
+    "target_digest": "b9e58d285dd29541c6d3cf0968293d990acea3daf58de517c30d91a9b94d1796"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kevin Calderon"
+    ],
+    "locator": "arXiv:2608.00347v1, Section 6.1, Conjecture 6.5, printed and PDF page 20. See equations (6.1)–(6.3) on printed and PDF page 18 for the definitions and hypotheses.",
+    "path": "README.md",
+    "prior_credit": "Kevin Calderon posed Conjecture 6.5, gave the general Frobenius strip identities and outlined the cancellation in Section 6.1. His Theorem 1.3 and Section 4 prove the Gaussian case and supply the five-rectangle calculation. The accompanying reviewed written proof completes Calderon’s argument throughout the original scope by proving integrality of all three ratios and computing the complete blocks, corners and both strip factors. The written proof is retained locally. Independent public solutions of the same scope and their priority remain unverified.",
+    "revision": "99f795ca2d0ac625a5ada50c5e2ccb77e2241bff",
+    "sha256": "570e3fb9df95e8cd4b9dab234617c5cfa61c7a9e926639d25242172dfe348571"
+  },
+  "source_digest": "570e3fb9df95e8cd4b9dab234617c5cfa61c7a9e926639d25242172dfe348571",
+  "sources": {
+    "README.md": {
+      "sha256": "570e3fb9df95e8cd4b9dab234617c5cfa61c7a9e926639d25242172dfe348571"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nQuadratic-order definitions follow the frozen Conjecture 6.4 target,\nwhich adapts TrureTuring (Apache-2.0),\n`CalderonReciprocalMoments.lean` and `CalderonRectangularCongruence.lean`.\n-/\n\nopen Polynomial\nopen scoped BigOperators QuadraticAlgebra\n\n/-- The discriminant and inert prime hypotheses of (6.1) and (6.3). -/\ndef Calderon65Target.admissible (p : ℕ) [Fact p.Prime] (T N : ℤ) : Prop :=\n  5 < p ∧ T ^ 2 - 4 * N < 0 ∧\n    ¬ (p : ℤ) ∣ T ^ 2 - 4 * N ∧ legendreSym p (T ^ 2 - 4 * N) = -1\n\n/-- The integral order with the distinguished root of X² − TX + N. -/\nabbrev Calderon65Target.order (p : ℕ) [Fact p.Prime] (T N : ℤ) :=\n  AdjoinRoot (X ^ 2 - C (T : ℤ_[p]) * X + C (N : ℤ_[p]))\n\n/-- The local quadratic algebra, which is a field under the inertness hypotheses. -/\nabbrev Calderon65Target.localAlgebra (p : ℕ) [Fact p.Prime] (T N : ℤ) :=\n  QuadraticAlgebra ℚ_[p] (-(N : ℚ_[p])) (T : ℚ_[p])\n\nnoncomputable def Calderon65Target.rootToCoordinates {S : Type} [CommRing S] (T N : S) :\n    AdjoinRoot (X ^ 2 - C T * X + C N) →ₐ[S] QuadraticAlgebra S (-N) T :=\n  AdjoinRoot.liftAlgHom (X ^ 2 - C T * X + C N)\n    (Algebra.ofId S (QuadraticAlgebra S (-N) T)) QuadraticAlgebra.omega (by\n      simp [pow_two, QuadraticAlgebra.omega_mul_omega_eq_algebraMap])\n\nnoncomputable def Calderon65Target.coeCoordinates (p : ℕ) [Fact p.Prime] (T N : ℤ) :\n    QuadraticAlgebra ℤ_[p] (-(N : ℤ_[p])) (T : ℤ_[p]) →+* Calderon65Target.localAlgebra p T N where\n  toFun z := ⟨(z.re : ℚ_[p]), (z.im : ℚ_[p])⟩\n  map_zero' := by ext <;> simp\n  map_one' := by ext <;> simp\n  map_add' z w := by ext <;> simp\n  map_mul' z w := by ext <;> simp [QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul]\n\n/-- The inclusion of the integral order into the local algebra. -/\nnoncomputable def Calderon65Target.intoLocalAlgebra (p : ℕ) [Fact p.Prime] (T N : ℤ) :\n    Calderon65Target.order p T N →+* Calderon65Target.localAlgebra p T N :=\n  (Calderon65Target.coeCoordinates p T N).comp\n    (Calderon65Target.rootToCoordinates (T : ℤ_[p]) (N : ℤ_[p])).toRingHom\n\n/-- The positive-grid denominator and zero-based numerator of (6.2).\nThe inverse in the local field is the conjugate scaled by the inverse norm. -/\nnoncomputable def Calderon65Target.rectangularRatio (p : ℕ) [Fact p.Prime] (T N : ℤ)\n    (A B C D : ℕ) : Calderon65Target.localAlgebra p T N :=\n  let K := Calderon65Target.localAlgebra p T N\n  let numerator := ∏ z : Fin C × Fin D,\n    ((A : K) + (B : K) * QuadraticAlgebra.omega -\n      ((z.1.val : K) + (z.2.val : K) * QuadraticAlgebra.omega))\n  let denominator := ∏ z : Fin C × Fin D,\n    (((z.1.val + 1 : ℕ) : K) + ((z.2.val + 1 : ℕ) : K) * QuadraticAlgebra.omega)\n  numerator * ((QuadraticAlgebra.norm denominator)⁻¹ • star denominator)\n\n/-- Kevin Calderon, arXiv:2608.00347v1, §6.1, Conjecture 6.5.\nThe three ratios are integral and the difference lies in the ideal generated by p. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime] (T N : ℤ), Calderon65Target.admissible p T N →\n    ∀ A B C D α β γ δ : ℕ,\n      1 ≤ C → C ≤ A → 1 ≤ D → D ≤ B →\n      1 ≤ γ → γ ≤ α → α ≤ p - 1 →\n      1 ≤ δ → δ ≤ β → β ≤ p - 1 →\n        let O := Calderon65Target.order p T N\n        let K := Calderon65Target.localAlgebra p T N\n        let intoK := Calderon65Target.intoLocalAlgebra p T N\n        let ratio := Calderon65Target.rectangularRatio p T N\n        let enlarged := ratio (p * A + α) (p * B + β) (p * C + γ) (p * D + δ)\n        let coarse := ratio A B C D\n        let digit := ratio α β γ δ\n        let stripFactor : K := ((Nat.choose α γ : ℕ) : K) ^ D *\n          ((Nat.choose β δ : ℕ) : K) ^ C\n        ∃ enlargedLift coarseLift digitLift witness : O,\n          enlarged = intoK enlargedLift ∧\n          coarse = intoK coarseLift ∧\n          digit = intoK digitLift ∧\n          enlarged - coarse * digit * stripFactor = intoK ((p : O) * witness)\n",
+    "state": "preparing",
+    "target_digest": "b9e58d285dd29541c6d3cf0968293d990acea3daf58de517c30d91a9b94d1796"
+  },
+  "target_id": "proposition"
+}

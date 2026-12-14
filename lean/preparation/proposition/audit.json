@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许不同生成元、共轭根及非极大序。系数 T 可以为零或为负数。",
+      "clause": "ordered-quadratic-basis",
+      "conclusion": "目标始终使用由指定根给出的有序基。给定任一原文 ω，将商中指定根送到该 ω 即得同构。",
+      "definitions": "AdjoinRoot 给出以 1 和指定根为基的首一二次多项式商，系数在 ℤₚ。关系为 ω²=Tω−N。",
+      "dependencies": "首一二次式的商具有秩二基。局部不可约性由下一条的素数条件给出。",
+      "hypotheses": "admissible 明列 T²−4N<0。该条件保证全局二次式在 ℚ 上不可约。",
+      "nonvacuity": "T=0、N=4 给出判别式 −16 与非极大序 ℤ[2i]，p=7 满足惰性条件。",
+      "quantifiers": "目标全称量化 T、N∈ℤ。每个允许的 ω 都有该迹与范数。反过来，任何负判别式的整系数首一二次式都给出虚二次代数整数及指定根。",
+      "scope_and_credit": "Calderon §6.1 式 (6.1) 及随后文字规定二次序。Lean 定义沿用已冻结的 6.4 局部模型。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=7 可取。p≤5、分裂和分歧素数排除在原文范围之外。",
+      "clause": "inert-rational-prime",
+      "conclusion": "这些条件给出模 p 的不可约二次式。其 p 进扩张不分歧，剩余域有 p² 个元素。",
+      "definitions": "legendreSym p 在整数判别式上取值，等式右侧为 −1。",
+      "dependencies": "只用该素数的算术条件和 (6.1) 的二次式。互反矩猜想与相邻尺度同余独立于此目标。",
+      "hypotheses": "保留 5<p、p 不整除判别式和勒让德符号为 −1，并在同一谓词中保留负判别式。",
+      "nonvacuity": "p=7、T=0、N=1 时判别式 −4 模 7 等于 3，是非平方。",
+      "quantifiers": "对每个自然数 p，在 Fact p.Prime 实例下全称量化。自然素数与原文允许的正有理素数一致。",
+      "scope_and_credit": "Calderon §6.1 第 18 页式 (6.3)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使全局序非极大，p 不整除其判别式也保证此处的局部整数环描述。",
+      "clause": "local-field-and-order",
+      "conclusion": "intoLocalAlgebra 的数学像就是 ℤₚ[ω]，故其像可用于表达整性和模 p 的理想条件。",
+      "definitions": "QuadraticAlgebra ℚₚ (−N) T 表示局部二次域。rootToCoordinates 将指定根送到坐标根，coeCoordinates 逐坐标嵌入，intoLocalAlgebra 复合二者。",
+      "dependencies": "首一二次式的商与坐标二次代数在基 1、ω 下同构，ℤₚ 到 ℚₚ 的嵌入在两个坐标上都单射。",
+      "hypotheses": "模 p 的首一二次式不可约，因此它在 ℚₚ 上不可约。ℤₚ[ω] 是该不分歧扩张的整数环。",
+      "nonvacuity": "以 T=0、N=1、p=7 代入，得到 ℤ₇[i] 到 ℚ₇(i) 的包含。",
+      "quantifiers": "同一个 p、T、N 决定源整序、坐标二次代数与保持指定根的映射。",
+      "scope_and_credit": "局部定义见原文第 18 页式 (6.3) 后。冻结头注与登记引用均注明经 Conjecture 6.4 复用 TrureTuring 的 Apache-2.0 定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "涵盖 A=C、B=D、C=1、D=1 和任意大的粗参数。",
+      "clause": "positive-coarse-rectangle",
+      "conclusion": "粗比值在其定义域，放大比值也在域内，因为 p 为正且数位保持同向次序。",
+      "definitions": "A、B 是右端坐标，C、D 是矩形宽高。整数的有效域全为正，因而可用 ℕ 编码。",
+      "dependencies": "只用自然数序和乘加，无额外矩形大小上界。",
+      "hypotheses": "1≤C≤A、1≤D≤B 逐项明列。",
+      "nonvacuity": "A=B=C=D=1 满足全部粗参数约束。",
+      "quantifiers": "对所有 A、B、C、D 及四个数位作全称量化。有效坐标由原文不等式限制。",
+      "scope_and_credit": "Calderon 第 18 页式 (6.2) 前的定义域由猜想 6.5 沿用。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C=1 或 D=1 时对应轴仅取零索引。A=C 或 B=D 时平移区间从 1 开始。",
+      "clause": "rectangular-numerator",
+      "conclusion": "乘积等于正坐标区间 [A−C+1,A] × [B−D+1,B] 上的乘积，对三项比值使用同一定义。",
+      "definitions": "每个因子为 A+Bω−(n+mω)，各自然数坐标嵌入局部代数。",
+      "dependencies": "有限笛卡尔积上的可交换乘积与指定根的坐标表示。",
+      "hypotheses": "由粗、数位及放大矩形的不等式，平移后的每个坐标都至少为 1。",
+      "nonvacuity": "C=D=1 时分子仅有 A+Bω 一个因子。",
+      "quantifiers": "Fin C × Fin D 的每一对坐标恰出现一次，对应 0≤n<C、0≤m<D。",
+      "scope_and_credit": "Calderon 第 18 页式 (6.2) 的零起始分子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C=D=1 的分母为 1+ω。粗矩形可含两坐标都被 p 整除的因子，域逆仍然有效。",
+      "clause": "positive-denominator-and-quotient",
+      "conclusion": "返回式为原文 (6.2) 的域中比值，包括局部非单位分母。三项比值共享这一比值定义。",
+      "definitions": "分母是 n+mω 的乘积。逆范数乘共轭等于域逆，因为 d·star d 等于嵌入的 norm d。",
+      "dependencies": "二次域共轭和范数。整性另由原文假设下的格点计数给出。",
+      "hypotheses": "在惰性条件下 1、ω 于 ℚₚ 上线性独立，每个正坐标因子及其乘积非零，因而其范数非零。",
+      "nonvacuity": "p=7、ω=i 时 1+i 的范数为 2。",
+      "quantifiers": "分母在同一 Fin C × Fin D 上逐坐标加一，对应 1≤n≤C、1≤m≤D。",
+      "scope_and_credit": "Calderon 第 18 页式 (6.2) 的正格点分母。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 α=γ、β=δ 及各数位达到 p−1。数位为零不在原题有效域，差值为零则允许。",
+      "clause": "positive-digit-bounds",
+      "conclusion": "数字矩形有正长宽，且放大参数分解时 α−γ 与 β−δ 属于 [0,p−1]。",
+      "definitions": "p−1 为自然数减法。由 p>5，它与作为正整数的 p−1 一致。",
+      "dependencies": "原文 (6.3) 保证 p>5，避免自然数减法的截断改变边界。",
+      "hypotheses": "1≤γ≤α≤p−1 且 1≤δ≤β≤p−1，保持两轴的次序。",
+      "nonvacuity": "四个数位全取 1 或全取 p−1 均满足要求。",
+      "quantifiers": "对 α、β、γ、δ∈ℕ 全称量化，两组不等式使它们精确对应原文整数数位。",
+      "scope_and_credit": "Calderon §6.1 第 20 页 Conjecture 6.5 明列的正数位范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A=C 且 α=γ 时第一轴放大坐标相等，第二轴同理，目标保留这些情形。",
+      "clause": "enlarged-coarse-and-digit-ratios",
+      "conclusion": "左边使用放大比值，右边的前两个因子为粗比值和数位比值。",
+      "definitions": "enlarged 的四个坐标依次为 pA+α、pB+β、pC+γ、pD+δ。coarse 与 digit 保留同一四元顺序。",
+      "dependencies": "统一的 rectangularRatio 实现式 (6.2)。局部整性由原文假设推出。",
+      "hypotheses": "p 为正，粗坐标和数位各自满足成对的不等式，放大坐标也是正矩形。",
+      "nonvacuity": "p=7 且粗参数和数位均为 1 时，放大比值的四个参数均为 8。",
+      "quantifiers": "每组允许的粗参数与数位均生成三项比值。",
+      "scope_and_credit": "三项比值及其在同余中的位置来自 Conjecture 6.5 原显示式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=γ 或 β=δ 时相应因子为 1，p−1 作为上标仍允许。",
+      "clause": "two-binomial-powers",
+      "conclusion": "第一轴条带贡献 binom(α,γ)^D，第二轴贡献 binom(β,δ)^C，保留原显示式的对应关系。",
+      "definitions": "Nat.choose α γ 与 Nat.choose β δ 先取普通自然数二项式，再嵌入局部代数。幂次依次为 D、C。",
+      "dependencies": "局部约化保持整数系数。书面解答用原文 Frobenius 恒等式给出的非零条带常数及阶乘乘积推出两因子。",
+      "hypotheses": "下标不超过上标且上标小于 p，相关阶乘在剩余域中都是单位。",
+      "nonvacuity": "p=7 可取 α=2、γ=1、β=3、δ=1、C=1、D=2，分别得到 2² 和 3¹。",
+      "quantifiers": "普通二项式对每组允许的正数位构造，D 与 C 遍历所有原文的矩形宽高参数。",
+      "scope_and_credit": "原文第 20 页式 (6.4)–(6.5) 给出一般二次序的两条带恒等式，紧接的猜想给出两个普通二项式幂。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "粗比值可约化为零。证明先在域中约去非单位，再在整序中约化，所以允许这种输入。",
+      "clause": "integrality-and-principal-ideal",
+      "conclusion": "放大比值减去粗比值、数位比值和条带因子的乘积属于 pℤₚ[ω]。这与在剩余域中两边相等同义。",
+      "definitions": "intoK ((p : O) * witness) 表示 pO 在局部域中的像。intoK 对整序给出单射。",
+      "dependencies": "Lemma 2.1 的素数幂倍数计数推广到局部的两坐标。约化映射的核为 pℤₚ[ω]。",
+      "hypotheses": "三个整性等式出现在存在量化的结论中。格点计数在原假设下给出三个比值的整性。",
+      "nonvacuity": "在 p=7、ω=i 且各粗参数和数位均为 1 时，三个比值及条带因子均为 1，差的见证可取 0。",
+      "quantifiers": "每组允许的输入须存在四个局部整序元素，三个给出比值的原像，一个给出差的 p 倍原像。",
+      "scope_and_credit": "原猜想的模数位于局部整序。留存书面解答在一般二次序中证明三项整性并完成条带抵消。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "235dc5ada559cb7f85106d906ef0b4c0111be1065251037ec726e22fbbf17f03",
+  "repository": "lean4human/L4H-20261214-114335-FEDE-ImaginaryQuadraticOrderRectangularBaileyCongruence",
+  "reviewer_operation": "site-review-i3NO6UvtOSH5J-Hkk4WgmZkgW-huO3dUY5zd8IrF_Ys",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 第 18 页式 (6.1)–(6.3) 与第 20 页猜想 6.5 给出完整范围。冻结题面在显示式后明示 pℤₚ[ω] 的理想含义及普通二项式，均与原式相符。在 p 惰性时，因子 x+yω 的赋值等于两坐标赋值的最小值。对每个 p 的正次幂，分子矩形中同时整除两坐标的格点数不少于分母相应格点数，故三项比值均整。五矩形分解先在域中提取两坐标同除以 p 的格点，闭合指数恒等式消去 p 的总幂并给回粗比值。剩余完整块的单位积为 −1，同一指数恒等式消去块符号，五个角块的商还原数位比值。Frobenius 的两个非零常数在条带商中消去，分别留下以 D、C 为幂的二项式。粗比值已整，可以连同单位商约化，约化核 pℤₚ[ω] 给出结论。等号边界由空积处理。Lemma 2.1 从第 5 页开始，证明在第 6 页结束，提供高斯情形的整性计数方法。Theorem 1.3 与式 (1.21) 在第 4–5 页，五矩形证明在第 9–10 页。第 20 页式 (6.4)–(6.5) 及猜想之前的文字提供一般条带恒等式与抵消思路。发布登记保留 Calderon 的原问和上述先行工作，并注明全范围推导为已审阅的本地书面解答。答稿的 SHA-256 为 1b5fb0851360a1b06db1f83168c77444a9144a6318347101397783cfd99e4d1c，登记引用没有公开链接。指定的已保存目录查询仅支持其查询时点及覆盖范围内未见同题。独立公开全范围解答及优先性尚待核实。Lean 对应结论来自静态核对，展开检查和内核接纳未核实。",
+  "source_digest": "570e3fb9df95e8cd4b9dab234617c5cfa61c7a9e926639d25242172dfe348571",
+  "target_id": "proposition"
+}
