@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-114335-FEDE-ImaginaryQuadraticOrderRectangularBaileyCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b9e58d285dd29541c6d3cf0968293d990acea3daf58de517c30d91a9b94d1796",
+      "source": {
+        "revision": "99f795ca2d0ac625a5ada50c5e2ccb77e2241bff",
+        "path": "README.md",
+        "sha256": "570e3fb9df95e8cd4b9dab234617c5cfa61c7a9e926639d25242172dfe348571",
+        "authors": [
+          "Kevin Calderon"
+        ],
+        "locator": "arXiv:2608.00347v1, Section 6.1, Conjecture 6.5, printed and PDF page 20. See equations (6.1)–(6.3) on printed and PDF page 18 for the definitions and hypotheses.",
+        "prior_credit": "Kevin Calderon posed Conjecture 6.5, gave the general Frobenius strip identities and outlined the cancellation in Section 6.1. His Theorem 1.3 and Section 4 prove the Gaussian case and supply the five-rectangle calculation. The accompanying reviewed written proof completes Calderon’s argument throughout the original scope by proving integrality of all three ratios and computing the complete blocks, corners and both strip factors. The written proof is retained locally. Independent public solutions of the same scope and their priority remain unverified."
+      },
+      "reading": {
+        "en": {
+          "statement": "Conjecture 6.5. Let $p$ satisfy (6.3), and suppose\n\n$$\n1\\le\\gamma\\le\\alpha\\le p-1,\\qquad 1\\le\\delta\\le\\beta\\le p-1.\n$$\n\nThen\n\n$$\n\\begin{aligned}\n&\\mathcal R_\\omega(pA+\\alpha,pB+\\beta;pC+\\gamma,pD+\\delta)\\\\\n&\\quad\\equiv\n\\mathcal R_\\omega(A,B;C,D)\\mathcal R_\\omega(\\alpha,\\beta;\\gamma,\\delta)\n\\binom{\\alpha}{\\gamma}^{D}\\binom{\\beta}{\\delta}^{C}\n\\pmod{p\\mathcal O_{\\omega,p}}.\n\\end{aligned}\n$$\n\nThe difference belongs to the principal ideal $p\\mathcal O_{\\omega,p}$, and $\\binom{u}{v}$ is the ordinary integer binomial coefficient.",
+          "title": "Calderon’s Conjecture 6.5 on the one-digit rectangular Bailey congruence for imaginary quadratic orders",
+          "value": "This target records the exact congruence over every permitted ordered basis of an imaginary quadratic order, every permitted prime and all admissible rectangles and positive digits. Both strip multiplicities and the integral ideal condition are explicit."
+        },
+        "zh": {
+          "statement": "对任意整数数位 $1\\le\\gamma\\le\\alpha\\le p-1$、$1\\le\\delta\\le\\beta\\le p-1$，证明下列同余成立，其中两边之差属于主理想 $p\\mathcal O_{\\omega,p}$，$\\binom{u}{v}$ 是普通整数二项式系数。\n\n$$\n\\begin{aligned}\n&\\mathcal R_\\omega(pA+\\alpha,pB+\\beta;pC+\\gamma,pD+\\delta)\\\\\n&\\quad\\equiv\n\\mathcal R_\\omega(A,B;C,D)\\mathcal R_\\omega(\\alpha,\\beta;\\gamma,\\delta)\n\\binom{\\alpha}{\\gamma}^{D}\\binom{\\beta}{\\delta}^{C}\n\\pmod{p\\mathcal O_{\\omega,p}}.\n\\end{aligned}\n$$",
+          "title": "Calderon 的猜想 6.5：虚二次序的一位矩形 Bailey 同余",
+          "value": "这一目标记录所有允许的虚二次序有序基、素数、矩形参数与正数位上的精确同余，并明确给出两条条带对应的指数和局部整序中的理想条件。"
+        }
+      }
+    }
+  }
 }
