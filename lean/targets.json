@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b9e58d285dd29541c6d3cf0968293d990acea3daf58de517c30d91a9b94d1796",
-      "source": {
-        "revision": "99f795ca2d0ac625a5ada50c5e2ccb77e2241bff",
-        "path": "README.md",
-        "sha256": "570e3fb9df95e8cd4b9dab234617c5cfa61c7a9e926639d25242172dfe348571",
-        "authors": [
-          "Kevin Calderon"
-        ],
-        "locator": "arXiv:2608.00347v1, Section 6.1, Conjecture 6.5, printed and PDF page 20. See equations (6.1)–(6.3) on printed and PDF page 18 for the definitions and hypotheses.",
-        "prior_credit": "Kevin Calderon posed Conjecture 6.5, gave the general Frobenius strip identities and outlined the cancellation in Section 6.1. His Theorem 1.3 and Section 4 prove the Gaussian case and supply the five-rectangle calculation. The accompanying reviewed written proof completes Calderon’s argument throughout the original scope by proving integrality of all three ratios and computing the complete blocks, corners and both strip factors. The written proof is retained locally. Independent public solutions of the same scope and their priority remain unverified."
-      },
       "reading": {
         "en": {
           "statement": "Conjecture 6.5. Let $p$ satisfy (6.3), and suppose\n\n$$\n1\\le\\gamma\\le\\alpha\\le p-1,\\qquad 1\\le\\delta\\le\\beta\\le p-1.\n$$\n\nThen\n\n$$\n\\begin{aligned}\n&\\mathcal R_\\omega(pA+\\alpha,pB+\\beta;pC+\\gamma,pD+\\delta)\\\\\n&\\quad\\equiv\n\\mathcal R_\\omega(A,B;C,D)\\mathcal R_\\omega(\\alpha,\\beta;\\gamma,\\delta)\n\\binom{\\alpha}{\\gamma}^{D}\\binom{\\beta}{\\delta}^{C}\n\\pmod{p\\mathcal O_{\\omega,p}}.\n\\end{aligned}\n$$\n\nThe difference belongs to the principal ideal $p\\mathcal O_{\\omega,p}$, and $\\binom{u}{v}$ is the ordinary integer binomial coefficient.",
@@ -35,7 +23,43 @@
           "title": "Calderon 的猜想 6.5：虚二次序的一位矩形 Bailey 同余",
           "value": "这一目标记录所有允许的虚二次序有序基、素数、矩形参数与正数位上的精确同余，并明确给出两条条带对应的指数和局部整序中的理想条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "保留 A=C、B=D、α=γ、β=δ 的所有组合与上下界数位。书面解答以空积处理零宽或零高的辅助矩形，允许粗比值在模 p 后为零。",
+        "correspondence": {
+          "conclusion": "放大比值减去粗比值、数位比值、binom(α,γ)^D 和 binom(β,δ)^C 的乘积，所得差属于 pℤₚ[ω]。",
+          "correspondence": "冻结 README 的英文标题、陈述、假设和引文逐字对应登记与发布请求。登记英中公式及数学范围相符。冻结 Target.lean 与复核候选、正式发布件和登记 leanStatement 的 UTF-8 字节一致。整性是三个存在见证所表达的结论，差的倍数见证表达理想成员关系。",
+          "definitions": "以指定根给出 ℤ[ω] 的有序基 1、ω。局部整序是 ℤₚ[ω]，嵌入不分歧二次域。比值的分子从零起索引，分母从一起索引。",
+          "hypotheses": "对所有负判别式整系数 T、N、满足 (6.3) 的有理素数、正整数粗矩形及正数位量化。A≥C≥1、B≥D≥1，数位为 1≤γ≤α≤p−1、1≤δ≤β≤p−1。",
+          "reviewer": "site-review-i3NO6UvtOSH5J-Hkk4WgmZkgW-huO3dUY5zd8IrF_Ys",
+          "scope": "涵盖所有允许的有序基、全局非极大序、素数、矩形和数位。Calderon 给出一般条带恒等式及抵消思路，并已证明高斯特例。留存书面解答补全整个范围。",
+          "source_statement": "Kevin Calderon, Ljunggren–Jacobsthal and Bailey-Type Congruences for Rectangular Gaussian Binomial Coefficients, arXiv:2608.00347v1（2026-07-31），DOI 10.48550/arXiv.2608.00347。第 6.1 节猜想 6.5 在印刷及 PDF 第 20 页，定义及素数条件见第 18 页式 (6.1)–(6.3)。"
+        },
+        "dependencies": "数学上使用二次式在模 p 的不可约性、无分歧局部整数环、格点赋值计数和 Frobenius 乘积恒等式。Lean 文件导入 Mathlib，经冻结 6.4 复用带指定根的定义。Conjecture 6.3 和 6.4 均未用作前提。",
+        "domains": "T、N 取整数，p 取带素数实例的自然数，矩形参数和数位用受正性约束的自然数。模 p 的约化在局部整序中进行，分式先在局部二次域中计算。",
+        "evidence": {
+          "audit_sha256": "b7c0995bd52c7bce277e4f846effc9bc19a33203c6c90dcf48721806c7810061",
+          "owner_pull_request": 1,
+          "proposal_sha256": "235dc5ada559cb7f85106d906ef0b4c0111be1065251037ec726e22fbbf17f03"
+        },
+        "nonvacuity": "取 p=7、T=0、N=4，则 −16 模 7 等于 5，为非平方。令四个粗参数和四个数位全为 1，可在非极大序 ℤ[2i] 内实例化并得到恒等式。",
+        "preparer": "site-publication-99f795ca2d0ac625a5ada50c5e2ccb77e2241bff",
+        "reviewer": "site-review-i3NO6UvtOSH5J-Hkk4WgmZkgW-huO3dUY5zd8IrF_Ys",
+        "source_sha256": "570e3fb9df95e8cd4b9dab234617c5cfa61c7a9e926639d25242172dfe348571",
+        "target_digest": "b9e58d285dd29541c6d3cf0968293d990acea3daf58de517c30d91a9b94d1796"
+      },
+      "source": {
+        "authors": [
+          "Kevin Calderon"
+        ],
+        "locator": "arXiv:2608.00347v1, Section 6.1, Conjecture 6.5, printed and PDF page 20. See equations (6.1)–(6.3) on printed and PDF page 18 for the definitions and hypotheses.",
+        "path": "README.md",
+        "prior_credit": "Kevin Calderon posed Conjecture 6.5, gave the general Frobenius strip identities and outlined the cancellation in Section 6.1. His Theorem 1.3 and Section 4 prove the Gaussian case and supply the five-rectangle calculation. The accompanying reviewed written proof completes Calderon’s argument throughout the original scope by proving integrality of all three ratios and computing the complete blocks, corners and both strip factors. The written proof is retained locally. Independent public solutions of the same scope and their priority remain unverified.",
+        "revision": "99f795ca2d0ac625a5ada50c5e2ccb77e2241bff",
+        "sha256": "570e3fb9df95e8cd4b9dab234617c5cfa61c7a9e926639d25242172dfe348571"
+      },
+      "state": "ready",
+      "target_digest": "b9e58d285dd29541c6d3cf0968293d990acea3daf58de517c30d91a9b94d1796"
     }
   }
 }
